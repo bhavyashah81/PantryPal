@@ -17,6 +17,28 @@ I wanted to make it easier to plan meals without buying ingredients that are alr
 - **Dietary preferences:** Filter recipes by vegetarian, vegan or recipes with no listed gluten-containing ingredients, as well as by meal, search terms or cooking time.
 - **Automatic inventory updates:** Once you finish cooking, mark the recipe as cooked and PantryPal deducts the quantities used from your pantry, starting with the batches with the earliest tracked dates. Your cooking history is saved too.
 
+## Screenshots
+
+These are screenshots from the running app, captured during the automated browser test. The ingredients in the screenshots were added through the app; new users start with an empty pantry.
+
+**My pantry**
+
+<img src="docs/screenshots/pantry.png" alt="PantryPal pantry showing ingredient quantities and upcoming dates" width="850">
+
+**Recipe recommendations**
+
+<img src="docs/screenshots/recipes.png" alt="Recipe matches with percentages, missing ingredients and expiry-based recommendations" width="850">
+
+**Shopping list**
+
+<img src="docs/screenshots/shopping.png" alt="Shopping list combining the missing ingredients for two planned recipes" width="850">
+
+**Mobile layout**
+
+<img src="docs/screenshots/mobile.png" alt="PantryPal displayed in a phone-sized browser" width="320">
+
+[Empty pantry](docs/screenshots/welcome.png) · [Recipe details and cooking instructions](docs/screenshots/recipe-detail.png)
+
 ## Tech stack
 
 - JavaScript, HTML and CSS for the web interface and recipe matching logic.
@@ -57,7 +79,7 @@ npm test
 npm run check
 ```
 
-The automated tests cover ingredient quantities, expiry dates, recipe matching, dietary filters, combined shopping lists, purchases, cooking deductions, saved data and HTTP delivery.
+All 17 automated tests and the desktop and mobile browser tests passed in [GitHub Actions](https://github.com/bhavyashah81/PantryPal/actions/runs/51457161220). The automated tests cover ingredient quantities, expiry dates, recipe matching, dietary filters, combined shopping lists, purchases, cooking deductions, saved data and HTTP delivery.
 
 To run the browser tests yourself:
 
@@ -67,4 +89,4 @@ npx playwright install chromium
 node scripts/browser-smoke.mjs
 ```
 
-The browser tests start the actual app in an isolated environment, use its visible controls to add ingredients, create shopping plans, purchase ingredients, cook recipes and check that data survives a page refresh. They also exercise a phone-sized viewport. Screenshots are saved in `artifacts/` and uploaded by GitHub Actions.
+The browser tests start the actual app in an isolated environment, use its visible controls to add ingredients, create shopping plans, purchase ingredients, cook recipes and check that data survives a page refresh. They also exercise a phone-sized viewport rather than a physical phone. Screenshots are saved in `artifacts/` and uploaded by GitHub Actions.
