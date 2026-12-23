@@ -114,8 +114,8 @@ try{
   assert.equal((await local()).lots.find(lot=>lot.key==="spinach").expiry,yesterday);
   assert.ok(!(await local()).lots.some(lot=>lot.key==="tomato"&&lot.expiry===tomorrow));
   await go("Cooking history");
-  await page.getByText("Tomato & spinach pasta",{exact:true}).waitFor();
-  await page.reload();await page.getByText("Tomato & spinach pasta",{exact:true}).waitFor();
+  await page.locator("#main").getByText("Tomato & spinach pasta",{exact:true}).waitFor();
+  await page.reload();await page.locator("#main").getByText("Tomato & spinach pasta",{exact:true}).waitFor();
   await go("Shopping list");
   assert.equal(await page.locator(".plan-row").count(),1);
   await page.locator(".plan-row").getByRole("button",{name:"Remove",exact:true}).click();
@@ -129,7 +129,7 @@ try{
   await phone.getByRole("dialog").getByLabel("Ingredient",{exact:true}).selectOption("avocado");
   await phone.getByRole("dialog").locator('[name="quantity"]').fill("1");
   await phone.getByRole("dialog").getByRole("button",{name:"Add ingredient",exact:true}).click();
-  await phone.getByText("Avocados",{exact:true}).waitFor();
+  await phone.locator("[data-lot]").getByText("Avocados",{exact:true}).waitFor();
   await phone.screenshot({path:"artifacts/mobile.png",fullPage:true});
   await phone.getByRole("navigation").getByRole("button",{name:"Find recipes",exact:true}).click();
   await phone.getByRole("heading",{name:"Find recipes",exact:true}).waitFor();
