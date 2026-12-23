@@ -53,6 +53,7 @@ try{
   await page.getByRole("button",{name:"Save changes",exact:true}).click();
   assert.ok((await local()).lots.some(lot=>lot.key==="spinach"&&lot.quantity===12000));
   await page.getByLabel("Search pantry").fill("");
+  await page.locator("#status").waitFor({state:"hidden",timeout:8000});
   await page.screenshot({path:"artifacts/pantry.png",fullPage:true});
   // Test custom items and removing a selected lot.
   await add("egg",2);
@@ -95,6 +96,7 @@ try{
   // 240g tomatoes for two pastas + 100g for one bowl, less 250g in pantry.
   const tomato=page.locator('[data-shop="tomato"]');
   assert.match(await tomato.textContent(),/Need 90 g/);
+  await page.locator("#status").waitFor({state:"hidden",timeout:8000});
   await page.screenshot({path:"artifacts/shopping.png",fullPage:true});
   await tomato.getByRole("button",{name:"Mark bought",exact:true}).click();
   await page.getByRole("dialog").getByLabel("Expiry or best-before date").fill(tomorrow);
@@ -130,6 +132,8 @@ try{
   await phone.getByRole("dialog").locator('[name="quantity"]').fill("1");
   await phone.getByRole("dialog").getByRole("button",{name:"Add ingredient",exact:true}).click();
   await phone.locator("[data-lot]").getByText("Avocados",{exact:true}).waitFor();
+  await phone.locator("#status").waitFor({state:"hidden",timeout:8000});
+  for(const nav of await phone.getByRole("navigation").getByRole("button").all()){const box=await nav.boundingBox();assert.ok(box.x+box.width<=390);}
   await phone.screenshot({path:"artifacts/mobile.png",fullPage:true});
   await phone.getByRole("navigation").getByRole("button",{name:"Find recipes",exact:true}).click();
   await phone.getByRole("heading",{name:"Find recipes",exact:true}).waitFor();

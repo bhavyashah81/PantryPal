@@ -12,3 +12,7 @@ dialog{padding:0;border:1px solid var(--line);border-radius:22px;max-width:min(5
 dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 .dialog-head,.dialog-foot{flex:none}
 .dialog-body{overflow-y:auto;min-height:0}
+@media(max-width:760px){
+  .sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .nav-button{white-space:normal;text-align:center;line-height:1.2;padding:8px 5px;min-height:42px;min-width:0}
+}
