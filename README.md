@@ -62,7 +62,7 @@ The automated tests cover ingredient quantities, expiry dates, recipe matching, 
 To run the browser tests yourself:
 
 ```bash
-npm install --no-save --package-lock=false playwright@1.51.1
+npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node scripts/browser-smoke.mjs
 ```
