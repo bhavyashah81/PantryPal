@@ -2,8 +2,6 @@
 
 I wanted to plan dinner around food I already had, especially the ingredients that needed using up soon. PantryPal matches your pantry to 20 recipes, scales quantities with the serving count and puts only missing ingredients on your shopping list.
 
-[**Try PantryPal**](https://bhavyashah81.github.io/PantryPal/) · Start with your own ingredients. Your pantry stays in this browser.
-
 ![PantryPal recipe matches with ingredients and serving controls](docs/screenshots/recipes.png)
 
 ## Example Use Case
