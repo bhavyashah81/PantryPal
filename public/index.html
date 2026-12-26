@@ -1,36 +1,58 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9f3">
-  <meta name="description" content="Cook with what you have. Track your pantry, find recipes and shop for only what you need.">
-  <title>PantryPal — Cook with what you have</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="layout">
-    <aside class="sidebar">
-      <a class="brand" href="#pantry" aria-label="PantryPal home"><span class="brand-mark" aria-hidden="true">P<span class="leaf">✳</span></span>Pantry<span>Pal</span></a>
-      <nav aria-label="Main navigation">
-        <button data-view="pantry" class="nav-button active" type="button"><span class="nav-icon" aria-hidden="true">▤</span>My pantry<span class="nav-count" id="pantry-count"></span></button>
-        <button data-view="recipes" class="nav-button" type="button"><span class="nav-icon" aria-hidden="true">◇</span>Find recipes</button>
-        <button data-view="shopping" class="nav-button" type="button"><span class="nav-icon" aria-hidden="true">✓</span>Shopping list<span class="nav-count" id="shopping-count"></span></button>
-        <button data-view="history" class="nav-button" type="button"><span class="nav-icon" aria-hidden="true">◷</span>Cooking history</button>
-      </nav>
-      <div class="sidebar-foot"><span class="privacy-dot"></span>Saved on this device</div>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <span class="topbar-current" id="topbar-current">My pantry</span>
-        <button class="secondary settings-button" id="preferences" type="button"><span aria-hidden="true">⚙</span> Preferences</button>
-      </header>
-      <main id="main" tabindex="-1"></main>
-      <footer class="footer">PantryPal · Make more of what you have.</footer>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9f3" />
+    <meta
+      name="description"
+      content="Cook with what you have. Track your pantry, find recipes and shop for only what you need."
+    />
+    <title>PantryPal — Cook with what you have</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <a class="brand" href="#pantry" aria-label="PantryPal home"
+          ><span class="brand-mark" aria-hidden="true">P<span class="leaf">✳</span></span
+          >Pantry<span>Pal</span></a
+        >
+        <nav aria-label="Main navigation">
+          <button data-view="pantry" class="nav-button active" type="button">
+            <span class="nav-icon" aria-hidden="true">▤</span>My pantry<span
+              class="nav-count"
+              id="pantry-count"
+            ></span>
+          </button>
+          <button data-view="recipes" class="nav-button" type="button">
+            <span class="nav-icon" aria-hidden="true">◇</span>Find recipes
+          </button>
+          <button data-view="shopping" class="nav-button" type="button">
+            <span class="nav-icon" aria-hidden="true">✓</span>Shopping list<span
+              class="nav-count"
+              id="shopping-count"
+            ></span>
+          </button>
+          <button data-view="history" class="nav-button" type="button">
+            <span class="nav-icon" aria-hidden="true">◷</span>Cooking history
+          </button>
+        </nav>
+        <div class="sidebar-foot"><span class="privacy-dot"></span>Saved on this device</div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <span class="topbar-current" id="topbar-current">My pantry</span>
+          <button class="secondary settings-button" id="preferences" type="button">
+            <span aria-hidden="true">⚙</span> Preferences
+          </button>
+        </header>
+        <main id="main" tabindex="-1"></main>
+        <footer class="footer">PantryPal · Make more of what you have.</footer>
+      </div>
     </div>
-  </div>
-  <div id="status" class="toast" role="status" aria-live="polite" hidden></div>
-  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
-  <script type="module" src="app.js"></script>
-</body>
+    <div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
