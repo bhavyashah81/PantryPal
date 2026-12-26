@@ -6,7 +6,7 @@ I wanted to plan dinner around food I already had, especially the ingredients th
 
 ![PantryPal recipe matches with ingredients and serving controls](docs/screenshots/recipes.png)
 
-## Try a meal
+## Example Use Case
 
 1. **My pantry** — Add 250 g of tomatoes and a bag of spinach with tomorrow’s date.
 2. **Find recipes** — Look for tomato and spinach pasta. See what’s covered, change the number of servings or filter by dietary preference.
@@ -15,7 +15,7 @@ I wanted to plan dinner around food I already had, especially the ingredients th
 
 [Pantry](docs/screenshots/pantry.png) · [Grocery list](docs/screenshots/shopping.png) · [Recipe details](docs/screenshots/recipe-detail.png) · [Mobile layout](docs/screenshots/mobile.png)
 
-## Run locally
+## How to Run
 
 Use Node.js 20 or newer. No account or API keys are needed.
 
@@ -27,7 +27,7 @@ npm start
 
 Open [127.0.0.1:3000](http://127.0.0.1:3000). The pantry starts empty. Data stays in this browser on this device. Clearing site data removes it.
 
-## How matching works
+## How Matching Works
 
 [The recipe catalog](public/recipes.js) uses a consistent unit for each ingredient. [The matching code](public/core.js) checks the fraction of each required quantity you have, caps it at 100% and averages the results. Having half the spinach earns partial credit. Extra tomatoes can’t cover missing pasta.
 
